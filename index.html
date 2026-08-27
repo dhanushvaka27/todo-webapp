@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Manager - To Do App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div>
+                <p class="subtitle">TASK 04</p>
+                <h1>TO-DO LIST</h1>
+            </div>
+
+            <div class="stats">
+                <div>
+                    <span id="totalTasks">0</span>
+                    <small>Total</small>
+                </div>
+
+                <div>
+                    <span id="completedTasks">0</span>
+                    <small>Done</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- ADD TASK -->
+        <section class="add-task">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What do you need to do?"
+            >
+
+            <button id="addBtn" onclick="addTask()">
+                + Add Task
+            </button>
+
+        </section>
+
+
+        <!-- DATE AND TIME -->
+        <section class="task-details">
+
+            <div class="input-group">
+
+                <label>📅 Date</label>
+
+                <input
+                    type="date"
+                    id="taskDate"
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>⏰ Time</label>
+
+                <input
+                    type="time"
+                    id="taskTime"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+            <span>🔍</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+                oninput="displayTasks()"
+            >
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="filters">
+
+            <button
+                class="filter active"
+                onclick="setFilter('all', this)">
+                All
+            </button>
+
+            <button
+                class="filter"
+                onclick="setFilter('active', this)">
+                Active
+            </button>
+
+            <button
+                class="filter"
+                onclick="setFilter('completed', this)">
+                Completed
+            </button>
+
+        </div>
+
+
+        <!-- TASK LIST -->
+        <section id="taskList">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">📝</div>
+
+                <h2>No tasks yet</h2>
+
+                <p>
+                    Add your first task to get started.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLEAR -->
+        <div class="bottom">
+
+            <button
+                class="clear-btn"
+                onclick="clearCompleted()">
+                Clear Completed
+            </button>
+
+            <span id="taskCount">
+                0 tasks
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- EDIT MODAL -->
+    <div id="editModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>Edit Task</h2>
+
+            <input
+                type="text"
+                id="editInput"
+                placeholder="Edit your task"
+            >
+
+            <div class="modal-details">
+
+                <input
+                    type="date"
+                    id="editDate"
+                >
+
+                <input
+                    type="time"
+                    id="editTime"
+                >
+
+            </div>
+
+            <div class="modal-buttons">
+
+                <button
+                    class="cancel-btn"
+                    onclick="closeModal()">
+                    Cancel
+                </button>
+
+                <button
+                    class="save-btn"
+                    onclick="saveEdit()">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
